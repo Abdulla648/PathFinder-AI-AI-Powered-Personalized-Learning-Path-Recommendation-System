@@ -46,11 +46,11 @@ The system analyzes quiz results topic-wise and sub-concept-wise to identify stu
 
 ## 🛠️ Technology Stack
 
-- **Frontend:** [Add your frontend technologies]
-- **Backend:** [Add your backend technologies]
-- **Database:** [Add your database]
-- **AI/ML:** [Add your AI/ML technologies]
-- **Development Tools:** VS Code, Git, GitHub
+- **Frontend:** HTML, CSS, JavaScript, React.js
+- **Backend:** Java, Spring Boot
+- **Database:** MySQL
+- **AI/ML:** Python, Performance-Based Personalized Recommendation Logic
+- **Development Tools:** VS Code, Git, GitHub, Postman
 
 ## 🏗️ Project Modules
 
