@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathFinder AI — Personalized Learning Path System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- AUTH VIEW -->
+  <div id="auth-view" class="auth-wrapper">
+    <div class="auth-container">
+      <div class="auth-brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>PathFinder AI</h1>
+          <p>Personalized Learning Path Recommendation System for Engineering Students</p>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Sign In</button>
+          <button class="auth-tab" data-tab="register">Create Account</button>
+        </div>
+
+        <div id="auth-error" class="alert alert-error hidden"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="student@college.edu" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Sign In to Dashboard</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" placeholder="aarav@college.edu" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password (min 6 characters)</label>
+            <input type="password" id="reg-password" minlength="6" placeholder="Create a strong password" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-college">College Name</label>
+            <input type="text" id="reg-college" placeholder="e.g. National Institute of Technology" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-dept">Department</label>
+              <select id="reg-dept" required>
+                <option value="">Select Department</option>
+                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics & Communication">Electronics & Communication</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="AI & Data Science">AI & Data Science</option>
+                <option value="Other Engineering">Other Engineering</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-year">Engineering Year</label>
+              <select id="reg-year" required>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Create Student Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge sm">AI</div>
+        <span class="brand-title">PathFinder AI</span>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">&#9635;</span> Dashboard
+        </button>
+        <button class="nav-item" data-view="courses">
+          <span class="nav-icon">&#128218;</span> All Courses
+        </button>
+        <button class="nav-item" data-view="roadmap">
+          <span class="nav-icon">&#128197;</span> Daily Roadmap
+        </button>
+        <button class="nav-item" data-view="progress">
+          <span class="nav-icon">&#128200;</span> Progress &amp; ML Insights
+        </button>
+        <a id="nav-swagger-docs" class="nav-item hidden" href="/docs" target="_blank" rel="noopener">
+          <span class="nav-icon">&#9881;</span> Swagger API Docs
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-mini">
+          <div id="sidebar-avatar" class="avatar">S</div>
+          <div class="student-meta">
+            <div id="sidebar-name" class="student-name">Student</div>
+            <div id="sidebar-dept" class="student-dept">Engineering</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-outline btn-sm btn-full">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open menu">&#9776;</button>
+          <h2 id="page-title">Dashboard</h2>
+        </div>
+        <div class="topbar-right" style="display:flex;align-items:center;gap:10px">
+          <div class="theme-switcher" title="Switch Theme">
+            <button type="button" class="theme-btn active" data-theme="light">&#9728; Light</button>
+            <button type="button" class="theme-btn" data-theme="dark">&#127769; Dark</button>
+            <button type="button" class="theme-btn" data-theme="aurora">&#10024; Aurora</button>
+          </div>
+          <span id="topbar-year-badge" class="pill pill-indigo">Year &mdash;</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- Dynamic views injected by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- FLOATING AI CHATBOT -->
+  <div id="chatbot-root" class="hidden">
+    <button id="chatbot-toggle" class="chatbot-fab" title="AI Learning Assistant">
+      <span>&#129302;</span>
+    </button>
+
+    <div id="chatbot-panel" class="chatbot-panel hidden">
+      <div class="chatbot-header">
+        <div>
+          <strong>AI Learning Assistant</strong>
+          <div class="chatbot-subtitle">Context-aware Java &amp; Roadmap Tutor</div>
+        </div>
+        <button id="chatbot-close" class="icon-btn light">&times;</button>
+      </div>
+
+      <div id="chatbot-messages" class="chatbot-messages"></div>
+
+      <form id="chatbot-form" class="chatbot-input-row">
+        <input type="text" id="chatbot-input" placeholder="Ask about Java, your quiz mistakes, or roadmap..." required />
+        <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/charts.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
